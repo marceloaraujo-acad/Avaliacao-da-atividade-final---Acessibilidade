@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Harmonia Instrumentos Musicais</title>
+<style>
+  /* ============================================================
+     Tema: variáveis de cor. O modo claro é o padrão; o escuro é
+     aplicado automaticamente quando o sistema pede (prefers-color-scheme).
+     Todos os pares texto/fundo respeitam contraste mínimo WCAG AA.
+     ============================================================ */
+  :root {
+    color-scheme: light dark;
+
+    --pagina:        #f6f6f8;
+    --superficie:    #ffffff;
+    --texto:         #1c1c1e;
+    --texto-suave:   #5b6478;
+    --link:          #0b57d0;
+
+    --topo-bg:       #1f2a44;
+    --topo-texto:    #ffffff;
+    --topo-suave:    #b9c4de;
+    --menu-bg:       #2c3a5e;
+    --rodape-link:   #dbe2f2;
+
+    --trilha-bg:     #eef0f5;
+    --lateral-bg:    #f2f4f9;
+    --borda:         #e0e4ee;
+    --borda-tabela:  #d9dee9;
+    --cab-bg:        #eef0f5;
+
+    --botao-bg:      #c0392b;
+    --botao-texto:   #ffffff;
+    --erro:          #b3261e;
+
+    --campo-bg:      #ffffff;
+    --campo-borda:   #6b7385;
+    --placeholder:   #6b7385;
+
+    --aviso-bg:      #fff8e1;
+    --aviso-borda:   #e0c970;
+    --ok-bg:         #e6f4ea;
+    --ok-borda:      #7bb88a;
+
+    --foco:          #1a73e8;
+    --foco-escuro:   #ffbf47;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --pagina:        #0c111d;
+      --superficie:    #141b2b;
+      --texto:         #e8eaf0;
+      --texto-suave:   #b4bccd;
+      --link:          #8ab4ff;
+
+      --topo-bg:       #0a0f1c;
+      --menu-bg:       #1c2744;
+      --rodape-link:   #c9d4f0;
+
+      --trilha-bg:     #19213a;
+      --lateral-bg:    #19213a;
+      --borda:         #2e3a58;
+      --borda-tabela:  #34415f;
+      --cab-bg:        #1f2944;
+
+      --botao-bg:      #c0392b;
+      --erro:          #ff9a90;
+
+      --campo-bg:      #0c111d;
+      --campo-borda:   #8c97b0;
+      --placeholder:   #9aa4bb;
+
+      --aviso-bg:      #35301a;
+      --aviso-borda:   #7a6a2c;
+      --ok-bg:         #17301f;
+      --ok-borda:      #3f7a52;
+
+      --foco:          #8ab4ff;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color:var(--texto); background:var(--pagina); line-height:1.55; }
+  .wrap { max-width: 1040px; margin: 0 auto; background:var(--superficie); }
+  a { color:var(--link); }
+
+  /* Skip link: fora da tela até receber foco pelo teclado */
+  .pular-link { position:absolute; left:-9999px; top:0; background:var(--topo-bg); color:#fff; padding:12px 18px; z-index:100; border-radius:0 0 6px 0; font-weight:600; }
+  .pular-link:focus { left:0; }
+
+  /* Foco visível para todos os controles (WCAG 2.4.7) */
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
+  .pular-link:focus-visible { outline:3px solid var(--foco-escuro); outline-offset:-3px; }
+  #menu a:focus-visible, #topo a:focus-visible, #rodape a:focus-visible { outline-color:var(--foco-escuro); }
+
+  /* O destino do skip link recebe foco programático, sem contorno estranho */
+  main:focus { outline:none; }
+
+  #topo { background:var(--topo-bg); color:var(--topo-texto); padding:18px 24px; }
+  .topo-conteudo { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .titulo-principal { font-size: 30px; font-weight: 800; letter-spacing:-.5px; }
+  .subtitulo { color:var(--topo-suave); font-size:14px; }
+
+  #menu { background:var(--menu-bg); padding:10px 24px; }
+  #menu ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; }
+  #menu li { margin-right:20px; }
+  #menu a { color:#fff; text-decoration:none; font-size:15px; display:inline-block; padding:4px 0; }
+  #menu a:hover { text-decoration:underline; }
+
+  #trilha { padding:10px 24px; font-size:13px; color:var(--texto-suave); background:var(--trilha-bg); }
+  #trilha ol { list-style:none; display:flex; flex-wrap:wrap; margin:0; padding:0; }
+  #trilha li:not(:last-child)::after { content:"\00a0\203a\00a0"; }
+  #trilha a { color:var(--texto-suave); }
+
+  #miolo { display:flex; gap:28px; padding:24px; align-items:flex-start; }
+  #conteudo { flex:1 1 auto; min-width:0; }
+
+  .lateral { flex:0 0 250px; background:var(--lateral-bg); border:1px solid var(--borda); padding:16px; border-radius:8px; font-size:14px; }
+  .lateral ul { list-style:none; margin:0; padding:0; }
+  .lateral li { margin-bottom:14px; }
+  .lateral li:last-child { margin-bottom:0; }
+  .aside-titulo { font-weight:700; margin:0 0 8px; font-size:14px; }
+
+  .titulo-pagina { font-size:28px; font-weight:800; margin:0 0 6px; }
+  .titulo-secao { font-size:21px; font-weight:700; margin:26px 0 10px; }
+  .titulo-subsecao { font-size:17px; font-weight:700; margin:26px 0 10px; }
+  .titulo-destaque { font-size:32px; font-weight:700; margin:26px 0 10px; }
+  .titulo-produto { font-size:16px; font-weight:700; margin:0 0 4px; }
+
+  .cartao { border:1px solid var(--borda); border-radius:8px; padding:14px; margin:10px 0; }
+  .botao { display:inline-block; background:var(--botao-bg); color:var(--botao-texto); padding:9px 16px; border-radius:6px; cursor:pointer; font-weight:600; font-size:14px; border:none; font-family:inherit; }
+
+  table { border-collapse: collapse; width:100%; margin:14px 0; font-size:14px; }
+  th, td { border:1px solid var(--borda-tabela); padding:9px 11px; text-align:left; font-weight:400; }
+  .cab { background:var(--cab-bg); font-weight:700; }
+  caption { text-align:left; font-weight:700; margin-bottom:8px; font-size:15px; }
+
+  .lista-categorias { list-style:none; margin:10px 0; padding:0; }
+  .lista-categorias li { margin:4px 0; }
+
+  fieldset { border:1px solid var(--campo-borda); border-radius:6px; padding:12px 14px 14px; margin:0 0 14px; }
+  legend { font-weight:600; padding:0 6px; }
+  .campo-radio, .campo-checkbox { display:block; margin:6px 0; font-weight:400; }
+  .campo-radio input, .campo-checkbox input { margin-right:6px; }
+
+  label { display:block; font-weight:600; margin:14px 0 6px; }
+  input[type=text], input[type=email], input[type=tel], input[type=password] { width:100%; padding:9px; background:var(--campo-bg); color:var(--texto); border:1px solid var(--campo-borda); border-radius:5px; margin-bottom:4px; font-size:14px; font-family:inherit; }
+  input::placeholder { color:var(--placeholder); opacity:1; }
+  .erro { color:var(--erro); font-size:13px; margin:0 0 12px; }
+  .obrigatorio { color:var(--erro); }
+
+  #rodape { background:var(--topo-bg); color:var(--topo-suave); padding:20px 24px; font-size:13px; margin-top:10px; }
+  #rodape a { color:var(--rodape-link); }
+  .aviso { background:var(--aviso-bg); border:1px solid var(--aviso-borda); padding:12px 14px; border-radius:6px; font-size:14px; margin:0 0 8px; }
+
+  /* ============================================================
+     Movimento: só anima quem não pediu para reduzir (WCAG 2.3.3).
+     Em prefers-reduced-motion: reduce, tudo vira instantâneo.
+     ============================================================ */
+  .botao:hover { filter:brightness(1.12); }
+
+  @keyframes aparecer { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior:smooth; }
+    .botao { transition: filter .2s ease, transform .15s ease, box-shadow .2s ease; }
+    .botao:hover { transform:translateY(-1px); box-shadow:0 3px 8px rgba(0,0,0,.28); }
+    .botao:active { transform:translateY(0); box-shadow:none; }
+    .cartao { transition: box-shadow .2s ease, transform .2s ease; }
+    .cartao:hover { transform:translateY(-2px); box-shadow:0 4px 14px rgba(0,0,0,.14); }
+    #menu a { transition: opacity .2s ease; }
+    #menu a:hover { opacity:.85; }
+    .animar-entrada { animation: aparecer .25s ease-out; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+
+  /* ============================================================
+     Formulário de cadastro, carrinho e utilitários
+     ============================================================ */
+  [hidden] { display:none !important; }
+
+  /* Texto só para leitores de tela */
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+  .carrinho-link { display:inline-flex; align-items:center; gap:8px; color:var(--topo-texto); text-decoration:none; font-size:13px; }
+  .carrinho-link:hover .carrinho-qtd { text-decoration:underline; }
+
+  .dica { font-size:13px; color:var(--texto-suave); margin:0 0 6px; }
+  input[aria-invalid="true"] { border-color:var(--erro); box-shadow:0 0 0 1px var(--erro); }
+  .erro { font-weight:600; }
+
+  .resumo-erros { border:2px solid var(--erro); border-radius:8px; padding:14px 16px; margin:0 0 16px; background:var(--superficie); }
+  .resumo-erros:focus-visible, .sucesso:focus-visible { outline:3px solid var(--foco); outline-offset:2px; }
+  .resumo-titulo { font-size:16px; margin:0 0 8px; color:var(--erro); }
+  .resumo-erros ul { margin:0; padding-left:20px; }
+  .resumo-erros a { color:var(--erro); font-weight:600; }
+
+  .sucesso { background:var(--ok-bg); border:1px solid var(--ok-borda); border-radius:8px; padding:14px 16px; margin:0 0 16px; font-weight:600; }
+</style>
+</head>
+<body>
+
+<a class="pular-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+<div class="wrap">
+
+  <header id="topo">
+    <div class="topo-conteudo">
+      <div>
+        <div class="titulo-principal">Harmonia Instrumentos Musicais</div>
+        <div class="subtitulo">Tudo para o seu som desde 1998</div>
+      </div>
+      <a href="carrinho.html" class="carrinho-link"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2220%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2220%22%20r%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M1.5%202h3l2.7%2012.4a2%202%200%200%200%202%201.6h8.1a2%202%200%200%200%202-1.6L21%206H6%22%2F%3E%3C%2Fsvg%3E" width="34" height="34" alt="Ver carrinho de compras"><span id="carrinho-qtd" class="carrinho-qtd">0 itens</span></a>
+    </div>
+    <p id="aviso-carrinho" class="sr-only" role="status"></p>
+  </header>
+
+  <nav id="menu" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="guitarras.html">Guitarras</a></li>
+      <li><a href="baterias.html">Baterias</a></li>
+      <li><a href="teclados.html">Teclados</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+  </nav>
+
+  <nav id="trilha" aria-label="Trilha de navegação">
+    <ol>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="guitarras.html">Guitarras</a></li>
+      <li aria-current="page">Guitarras Elétricas</li>
+    </ol>
+  </nav>
+
+  <div id="miolo">
+
+    <main id="conteudo" tabindex="-1">
+
+      <h1 class="titulo-pagina">Loja de Instrumentos</h1>
+
+      <p>
+        Bem-vindo à nossa loja. Trabalhamos com <strong>as melhores marcas</strong> do mercado e oferecemos
+        <em>garantia estendida</em> em todos os produtos. Nossa nova política de trocas entrou em vigor
+        neste mês. Para saber mais, <a href="politica.html">leia a política de trocas completa</a>.
+      </p>
+
+      <h2 class="titulo-secao">Guitarras</h2>
+
+      <p>
+        Confira nossa linha completa de guitarras elétricas e acústicas. Todos os modelos passam por
+        revisão técnica antes do envio. Veja o catálogo completo em PDF,
+        <a href="catalogo.pdf" target="_blank" rel="noopener noreferrer">abra o catálogo em PDF (abre em nova aba)</a>.
+      </p>
+
+      <h3 class="titulo-subsecao">Guitarras Elétricas</h3>
+
+      <div class="cartao">
+        <h4 class="titulo-produto">Stratocaster HSS</h4>
+        R$ 4.290,00<br>
+        <button type="button" class="botao" data-id="101" data-produto="Stratocaster HSS">Adicionar ao carrinho<span class="sr-only">: Stratocaster HSS</span></button>
+      </div>
+
+      <div class="cartao">
+        <h4 class="titulo-produto">Les Paul Standard</h4>
+        R$ 7.150,00<br>
+        <button type="button" class="botao" data-id="102" data-produto="Les Paul Standard">Adicionar ao carrinho<span class="sr-only">: Les Paul Standard</span></button>
+      </div>
+
+      <h2 class="titulo-secao">Baterias</h2>
+
+      <p>Kits acústicos e eletrônicos para estúdio e palco. <a href="baterias.html">Saiba mais sobre kits de bateria</a>.</p>
+
+      <h3 class="titulo-subsecao">Bateria Eletrônica</h3>
+
+      <p>Modelos com pads de mesh e módulo de sons integrado.</p>
+
+      <h2 class="titulo-destaque">Categorias em destaque</h2>
+
+      <ul class="lista-categorias">
+        <li>Guitarras e Baixos</li>
+        <li>Baterias e Percussão</li>
+        <li>Teclados e Sintetizadores</li>
+        <li>Microfones</li>
+        <li>Acessórios</li>
+      </ul>
+
+      <h2 class="titulo-secao">Comparativo de modelos</h2>
+
+      <table>
+        <caption>Comparativo de modelos de guitarras elétricas em estoque</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="cab">Modelo</th>
+            <th scope="col" class="cab">Captadores</th>
+            <th scope="col" class="cab">Escala</th>
+            <th scope="col" class="cab">Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="cab">Stratocaster HSS</th>
+            <td>2 single + 1 humbucker</td>
+            <td>648 mm</td>
+            <td>R$ 4.290,00</td>
+          </tr>
+          <tr>
+            <th scope="row" class="cab">Les Paul Standard</th>
+            <td>2 humbuckers</td>
+            <td>628 mm</td>
+            <td>R$ 7.150,00</td>
+          </tr>
+          <tr>
+            <th scope="row" class="cab">Telecaster Vintage</th>
+            <td>2 single coil</td>
+            <td>648 mm</td>
+            <td>R$ 3.980,00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="titulo-secao" id="titulo-cadastro">Cadastre-se e fale com um vendedor</h2>
+
+      <p class="aviso">Os campos marcados com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+
+      <div id="resumo-erros" class="resumo-erros" role="alert" tabindex="-1" hidden>
+        <h3 class="resumo-titulo" id="resumo-titulo">Corrija os campos abaixo para enviar o cadastro</h3>
+        <ul id="resumo-lista"></ul>
+      </div>
+
+      <div id="sucesso" class="sucesso" role="status" tabindex="-1" hidden></div>
+
+      <form id="form-cadastro" action="/enviar" method="post" novalidate aria-labelledby="titulo-cadastro">
+
+        <label for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span> (obrigatório)</label>
+        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" autocomplete="name" required aria-describedby="nome-erro">
+        <p id="nome-erro" class="erro" hidden></p>
+
+        <label for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span> (obrigatório)</label>
+        <input type="email" id="email" name="email" placeholder="nome@exemplo.com" autocomplete="email" required aria-describedby="email-erro">
+        <p id="email-erro" class="erro" hidden></p>
+
+        <label for="telefone">Telefone (opcional)</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(11) 91234-5678" autocomplete="tel" inputmode="tel" aria-describedby="telefone-erro">
+        <p id="telefone-erro" class="erro" hidden></p>
+
+        <label for="senha">Senha <span class="obrigatorio" aria-hidden="true">*</span> (obrigatório)</label>
+        <p id="senha-dica" class="dica">Mínimo de 8 caracteres, com letras e números.</p>
+        <input type="password" id="senha" name="senha" autocomplete="new-password" required aria-describedby="senha-dica senha-erro">
+        <p id="senha-erro" class="erro" hidden></p>
+
+        <fieldset aria-describedby="turno-erro">
+          <legend>Turno preferido para contato <span class="obrigatorio" aria-hidden="true">*</span> (obrigatório)</legend>
+          <label class="campo-radio"><input type="radio" name="turno" id="manha" value="manhã" required> Manhã</label>
+          <label class="campo-radio"><input type="radio" name="turno" id="tarde" value="tarde" required> Tarde</label>
+          <label class="campo-radio"><input type="radio" name="turno" id="noite" value="noite" required> Noite</label>
+          <p id="turno-erro" class="erro" hidden></p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assuntos de interesse (opcional)</legend>
+          <label class="campo-checkbox"><input type="checkbox" name="interesse_guitarras" id="i1" value="guitarras"> Guitarras</label>
+          <label class="campo-checkbox"><input type="checkbox" name="interesse_baterias" id="i2" value="baterias"> Baterias</label>
+          <label class="campo-checkbox"><input type="checkbox" name="interesse_teclados" id="i3" value="teclados"> Teclados</label>
+        </fieldset>
+
+        <p><button type="submit" class="botao">Enviar cadastro</button></p>
+
+      </form>
+
+    </main>
+
+    <aside class="lateral">
+      <h2 class="aside-titulo">Conteúdo relacionado</h2>
+      <ul>
+        <li><a href="afinacao.html">Aprenda a afinar sua guitarra</a></li>
+        <li><a href="manutencao.html">Saiba mais sobre manutenção de instrumentos</a></li>
+        <li><a href="blog.html" target="_blank" rel="noopener noreferrer">Leia nosso blog (abre em nova aba)</a></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <footer id="rodape">
+    Harmonia Instrumentos Musicais &bull; CNPJ 00.000.000/0001-00 &bull;
+    <a href="termos.html">Termos de uso</a> &bull;
+    <a href="privacidade.html">Privacidade</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------
+     Carrinho: conta itens e avisa leitores de tela (role="status")
+     ------------------------------------------------------------ */
+  var itens = 0;
+  var contador = document.getElementById('carrinho-qtd');
+  var avisoCarrinho = document.getElementById('aviso-carrinho');
+
+  function rotuloItens(n) { return n + (n === 1 ? ' item' : ' itens'); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-produto]'), function (botao) {
+    botao.addEventListener('click', function () {
+      itens += 1;
+      contador.textContent = rotuloItens(itens);
+      avisoCarrinho.textContent = botao.getAttribute('data-produto') +
+        ' adicionada ao carrinho. Carrinho com ' + rotuloItens(itens) + '.';
+    });
+  });
+
+  /* ------------------------------------------------------------
+     Formulário de cadastro
+     Validação própria (novalidate) para mensagens claras: dizem
+     qual campo, o que está errado e como corrigir.
+     ------------------------------------------------------------ */
+  var form = document.getElementById('form-cadastro');
+  var resumo = document.getElementById('resumo-erros');
+  var lista = document.getElementById('resumo-lista');
+  var sucesso = document.getElementById('sucesso');
+
+  var campos = [
+    {
+      id: 'nome', foco: 'nome',
+      validar: function () {
+        var v = form.nome.value.trim();
+        if (!v) { return 'Nome completo: preencha nome e sobrenome, por exemplo Maria Silva.'; }
+        if (v.split(/\s+/).length < 2) { return 'Nome completo: informe também o sobrenome, por exemplo Maria Silva.'; }
+        return '';
+      }
+    },
+    {
+      id: 'email', foco: 'email',
+      validar: function () {
+        var v = form.email.value.trim();
+        if (!v) { return 'E-mail: preencha o endereço, por exemplo nome@exemplo.com.'; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+          return 'E-mail: o endereço parece incompleto. Use o formato nome@exemplo.com.';
+        }
+        return '';
+      }
+    },
+    {
+      id: 'telefone', foco: 'telefone',
+      validar: function () {
+        var v = form.telefone.value.trim();
+        if (!v) { return ''; } /* opcional */
+        var digitos = v.replace(/\D/g, '');
+        if (digitos.length < 10 || digitos.length > 11) {
+          return 'Telefone: informe DDD e número com 10 ou 11 dígitos, por exemplo (11) 91234-5678.';
+        }
+        return '';
+      }
+    },
+    {
+      id: 'senha', foco: 'senha',
+      validar: function () {
+        var v = form.senha.value;
+        if (!v) { return 'Senha: crie uma senha com pelo menos 8 caracteres, com letras e números.'; }
+        if (v.length < 8) { return 'Senha: use pelo menos 8 caracteres. Faltam ' + (8 - v.length) + '.'; }
+        if (!/[A-Za-z]/.test(v) || !/\d/.test(v)) { return 'Senha: misture letras e números.'; }
+        return '';
+      }
+    },
+    {
+      id: 'turno', foco: 'manha', grupo: true,
+      validar: function () {
+        if (!form.querySelector('input[name="turno"]:checked')) {
+          return 'Turno preferido: escolha manhã, tarde ou noite.';
+        }
+        return '';
+      }
+    }
+  ];
+
+  function mostrarErro(campo, mensagem, animar) {
+    var erro = document.getElementById(campo.id + '-erro');
+    erro.textContent = mensagem;
+    erro.hidden = false;
+    if (animar) { erro.classList.add('animar-entrada'); }
+    if (!campo.grupo) { document.getElementById(campo.id).setAttribute('aria-invalid', 'true'); }
+  }
+
+  function limparErro(campo) {
+    var erro = document.getElementById(campo.id + '-erro');
+    erro.textContent = '';
+    erro.hidden = true;
+    erro.classList.remove('animar-entrada');
+    if (!campo.grupo) { document.getElementById(campo.id).removeAttribute('aria-invalid'); }
+  }
+
+  function montarResumo(pendencias) {
+    lista.textContent = '';
+    pendencias.forEach(function (p) {
+      var li = document.createElement('li');
+      li.setAttribute('data-campo', p.campo.id);
+      var a = document.createElement('a');
+      a.href = '#' + p.campo.foco;
+      a.textContent = p.mensagem;
+      a.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        document.getElementById(p.campo.foco).focus();
+      });
+      li.appendChild(a);
+      lista.appendChild(li);
+    });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    sucesso.hidden = true;
+
+    var pendencias = [];
+    campos.forEach(function (campo) {
+      var mensagem = campo.validar();
+      if (mensagem) {
+        mostrarErro(campo, mensagem, true);
+        pendencias.push({ campo: campo, mensagem: mensagem });
+      } else {
+        limparErro(campo);
+      }
+    });
+
+    if (pendencias.length) {
+      montarResumo(pendencias);
+      resumo.hidden = false;
+      resumo.classList.add('animar-entrada');
+      resumo.focus();
+      return;
+    }
+
+    /* Tudo válido. Não há servidor neste projeto: o envio é simulado.
+       Para enviar de verdade, troque este bloco por fetch('/enviar', ...)
+       ou chame form.submit(). */
+    resumo.hidden = true;
+    var primeiroNome = form.nome.value.trim().split(/\s+/)[0];
+    var turno = form.querySelector('input[name="turno"]:checked').value;
+    sucesso.textContent = 'Cadastro enviado com sucesso, ' + primeiroNome +
+      '! Um vendedor entrará em contato no turno da ' + turno + '.';
+    sucesso.hidden = false;
+    sucesso.classList.add('animar-entrada');
+    form.reset();
+    sucesso.focus();
+  });
+
+  /* Revalida ao corrigir: o erro some assim que o campo fica válido. */
+  function revalidar(campo) {
+    var erro = document.getElementById(campo.id + '-erro');
+    if (erro.hidden) { return; }
+    var mensagem = campo.validar();
+    if (mensagem) {
+      mostrarErro(campo, mensagem, false);
+    } else {
+      limparErro(campo);
+      var item = lista.querySelector('[data-campo="' + campo.id + '"]');
+      if (item) { lista.removeChild(item); }
+      if (!lista.children.length) { resumo.hidden = true; }
+    }
+  }
+
+  campos.forEach(function (campo) {
+    var evento = campo.grupo ? 'change' : 'input';
+    form.addEventListener(evento, function (ev) {
+      var alvo = ev.target;
+      if (campo.grupo ? alvo.name === campo.id : alvo.id === campo.id) { revalidar(campo); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

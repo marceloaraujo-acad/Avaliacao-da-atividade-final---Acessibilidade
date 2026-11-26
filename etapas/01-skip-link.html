@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harmonia Instrumentos Musicais</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Segoe UI", Arial, sans-serif; color:#1c1c1e; background:#f6f6f8; line-height:1.55; }
+  .wrap { max-width: 1040px; margin: 0 auto; background:#fff; }
+
+  /* Skip link: fora da tela até receber foco pelo teclado */
+  .pular-link { position:absolute; left:-9999px; top:0; background:#1f2a44; color:#fff; padding:12px 18px; z-index:100; border-radius:0 0 6px 0; font-weight:600; }
+  .pular-link:focus { left:0; }
+
+  /* Foco visível para todos os controles (WCAG 2.4.7) */
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #1a73e8; outline-offset:2px; }
+  .pular-link:focus-visible { outline:3px solid #ffbf47; outline-offset:-3px; }
+  #menu a:focus-visible, #topo a:focus-visible, #rodape a:focus-visible { outline-color:#ffbf47; }
+
+  /* O destino do skip link recebe foco programático, sem contorno estranho */
+  main:focus { outline:none; }
+
+  #topo { background:#1f2a44; color:#fff; padding:18px 24px; }
+  .topo-conteudo { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .titulo-principal { font-size: 30px; font-weight: 800; letter-spacing:-.5px; }
+  .subtitulo { color:#b9c4de; font-size:14px; }
+
+  #menu { background:#2c3a5e; padding:10px 24px; }
+  #menu ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; }
+  #menu li { margin-right:20px; }
+  #menu a { color:#fff; text-decoration:none; font-size:15px; display:inline-block; padding:4px 0; }
+  #menu a:hover { text-decoration:underline; }
+
+  #trilha { padding:10px 24px; font-size:13px; color:#5b6478; background:#eef0f5; }
+  #trilha ol { list-style:none; display:flex; flex-wrap:wrap; margin:0; padding:0; }
+  #trilha li:not(:last-child)::after { content:"\00a0\203a\00a0"; }
+  #trilha a { color:#5b6478; }
+
+  #miolo { display:flex; gap:28px; padding:24px; align-items:flex-start; }
+  #conteudo { flex:1 1 auto; min-width:0; }
+
+  .lateral { flex:0 0 250px; background:#f2f4f9; border:1px solid #e0e4ee; padding:16px; border-radius:8px; font-size:14px; }
+  .lateral ul { list-style:none; margin:0; padding:0; }
+  .lateral li { margin-bottom:14px; }
+  .lateral li:last-child { margin-bottom:0; }
+  .aside-titulo { font-weight:700; margin:0 0 8px; font-size:14px; }
+
+  .titulo-pagina { font-size:28px; font-weight:800; margin:0 0 6px; }
+  .titulo-secao { font-size:21px; font-weight:700; margin:26px 0 10px; }
+  .titulo-subsecao { font-size:17px; font-weight:700; margin:26px 0 10px; }
+  .titulo-destaque { font-size:32px; font-weight:700; margin:26px 0 10px; }
+  .titulo-produto { font-size:16px; font-weight:700; margin:0 0 4px; }
+
+  .cartao { border:1px solid #e0e4ee; border-radius:8px; padding:14px; margin:10px 0; }
+  .botao { display:inline-block; background:#c0392b; color:#fff; padding:9px 16px; border-radius:6px; cursor:pointer; font-weight:600; font-size:14px; border:none; font-family:inherit; }
+
+  table { border-collapse: collapse; width:100%; margin:14px 0; font-size:14px; }
+  th, td { border:1px solid #d9dee9; padding:9px 11px; text-align:left; font-weight:400; }
+  .cab { background:#eef0f5; font-weight:700; }
+  caption { text-align:left; font-weight:700; margin-bottom:8px; font-size:15px; }
+
+  .lista-categorias { list-style:none; margin:10px 0; padding:0; }
+  .lista-categorias li { margin:4px 0; }
+
+  fieldset { border:1px solid #c3c9d6; border-radius:6px; padding:12px 14px 14px; margin:0 0 14px; }
+  legend { font-weight:600; padding:0 6px; }
+  .campo-radio, .campo-checkbox { display:block; margin:6px 0; font-weight:400; }
+  .campo-radio input, .campo-checkbox input { margin-right:6px; }
+
+  label { display:block; font-weight:600; margin:14px 0 6px; }
+  input[type=text], input[type=email], input[type=password] { width:100%; padding:9px; border:1px solid #c3c9d6; border-radius:5px; margin-bottom:4px; font-size:14px; }
+  .erro { color:#c0392b; font-size:13px; margin:0 0 12px; }
+  .obrigatorio { color:#c0392b; }
+
+  #rodape { background:#1f2a44; color:#b9c4de; padding:20px 24px; font-size:13px; margin-top:10px; }
+  #rodape a { color:#dbe2f2; }
+  .aviso { background:#fff8e1; border:1px solid #f0dfa8; padding:12px 14px; border-radius:6px; font-size:14px; margin:0 0 8px; }
+</style>
+</head>
+<body>
+
+<a class="pular-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+<div class="wrap">
+
+  <header id="topo">
+    <div class="topo-conteudo">
+      <div>
+        <div class="titulo-principal">Harmonia Instrumentos Musicais</div>
+        <div class="subtitulo">Tudo para o seu som desde 1998</div>
+      </div>
+      <a href="carrinho.html"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2220%22%20r%3D%221.4%22%2F%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2220%22%20r%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M1.5%202h3l2.7%2012.4a2%202%200%200%200%202%201.6h8.1a2%202%200%200%200%202-1.6L21%206H6%22%2F%3E%3C%2Fsvg%3E" width="34" height="34" alt="Ver carrinho de compras"></a>
+    </div>
+  </header>
+
+  <nav id="menu" aria-label="Menu principal">
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="guitarras.html">Guitarras</a></li>
+      <li><a href="baterias.html">Baterias</a></li>
+      <li><a href="teclados.html">Teclados</a></li>
+      <li><a href="contato.html">Contato</a></li>
+    </ul>
+  </nav>
+
+  <nav id="trilha" aria-label="Trilha de navegação">
+    <ol>
+      <li><a href="index.html">Início</a></li>
+      <li><a href="guitarras.html">Guitarras</a></li>
+      <li aria-current="page">Guitarras Elétricas</li>
+    </ol>
+  </nav>
+
+  <div id="miolo">
+
+    <main id="conteudo" tabindex="-1">
+
+      <h1 class="titulo-pagina">Loja de Instrumentos</h1>
+
+      <p>
+        Bem-vindo à nossa loja. Trabalhamos com <strong>as melhores marcas</strong> do mercado e oferecemos
+        <em>garantia estendida</em> em todos os produtos. Nossa nova política de trocas entrou em vigor
+        neste mês. Para saber mais, <a href="politica.html">leia a política de trocas completa</a>.
+      </p>
+
+      <h2 class="titulo-secao">Guitarras</h2>
+
+      <p>
+        Confira nossa linha completa de guitarras elétricas e acústicas. Todos os modelos passam por
+        revisão técnica antes do envio. Veja o catálogo completo em PDF,
+        <a href="catalogo.pdf" target="_blank" rel="noopener noreferrer">abra o catálogo em PDF (abre em nova aba)</a>.
+      </p>
+
+      <h3 class="titulo-subsecao">Guitarras Elétricas</h3>
+
+      <div class="cartao">
+        <h4 class="titulo-produto">Stratocaster HSS</h4>
+        R$ 4.290,00<br>
+        <button type="button" class="botao" aria-label="Adicionar Stratocaster HSS ao carrinho" onclick="adicionarCarrinho(101)">Adicionar ao carrinho</button>
+      </div>
+
+      <div class="cartao">
+        <h4 class="titulo-produto">Les Paul Standard</h4>
+        R$ 7.150,00<br>
+        <button type="button" class="botao" aria-label="Adicionar Les Paul Standard ao carrinho" onclick="adicionarCarrinho(102)">Adicionar ao carrinho</button>
+      </div>
+
+      <h2 class="titulo-secao">Baterias</h2>
+
+      <p>Kits acústicos e eletrônicos para estúdio e palco. <a href="baterias.html">Saiba mais sobre kits de bateria</a>.</p>
+
+      <h3 class="titulo-subsecao">Bateria Eletrônica</h3>
+
+      <p>Modelos com pads de mesh e módulo de sons integrado.</p>
+
+      <h2 class="titulo-destaque">Categorias em destaque</h2>
+
+      <ul class="lista-categorias">
+        <li>Guitarras e Baixos</li>
+        <li>Baterias e Percussão</li>
+        <li>Teclados e Sintetizadores</li>
+        <li>Microfones</li>
+        <li>Acessórios</li>
+      </ul>
+
+      <h2 class="titulo-secao">Comparativo de modelos</h2>
+
+      <table>
+        <caption>Comparativo de modelos de guitarras elétricas em estoque</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="cab">Modelo</th>
+            <th scope="col" class="cab">Captadores</th>
+            <th scope="col" class="cab">Escala</th>
+            <th scope="col" class="cab">Preço</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="cab">Stratocaster HSS</th>
+            <td>2 single + 1 humbucker</td>
+            <td>648 mm</td>
+            <td>R$ 4.290,00</td>
+          </tr>
+          <tr>
+            <th scope="row" class="cab">Les Paul Standard</th>
+            <td>2 humbuckers</td>
+            <td>628 mm</td>
+            <td>R$ 7.150,00</td>
+          </tr>
+          <tr>
+            <th scope="row" class="cab">Telecaster Vintage</th>
+            <td>2 single coil</td>
+            <td>648 mm</td>
+            <td>R$ 3.980,00</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="titulo-secao">Fale com um vendedor</h2>
+
+      <p class="aviso">Os campos marcados com <span class="obrigatorio" aria-hidden="true">*</span> são obrigatórios.</p>
+
+      <form action="/enviar" method="post">
+
+        <label for="nome">Nome completo <span class="obrigatorio" aria-hidden="true">*</span> (obrigatório)</label>
+        <input type="text" id="nome" name="nome" placeholder="Digite seu nome completo" required>
+
+        <label for="email">E-mail <span class="obrigatorio" aria-hidden="true">*</span> (obrigatório)</label>
+        <input type="email" id="email" name="email" placeholder="nome@exemplo.com" required aria-describedby="email-erro" aria-invalid="true">
+        <p id="email-erro" class="erro">Erro: informe um e-mail válido, no formato nome@dominio.com.</p>
+
+        <label for="telefone">Telefone</label>
+        <input type="text" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+
+        <label for="senha">Senha</label>
+        <input type="password" id="senha" name="senha" placeholder="Crie uma senha" aria-describedby="senha-erro" aria-invalid="true">
+        <p id="senha-erro" class="erro">Erro: a senha deve ter pelo menos 8 caracteres, com letras e números.</p>
+
+        <fieldset>
+          <legend>Turno preferido para contato <span class="obrigatorio" aria-hidden="true">*</span> (obrigatório)</legend>
+          <label class="campo-radio" for="manha"><input type="radio" name="turno" id="manha" value="manha" required> Manhã</label>
+          <label class="campo-radio" for="tarde"><input type="radio" name="turno" id="tarde" value="tarde" required> Tarde</label>
+          <label class="campo-radio" for="noite"><input type="radio" name="turno" id="noite" value="noite" required> Noite</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Assuntos de interesse</legend>
+          <label class="campo-checkbox" for="i1"><input type="checkbox" name="int" id="i1"> Guitarras</label>
+          <label class="campo-checkbox" for="i2"><input type="checkbox" name="int" id="i2"> Baterias</label>
+          <label class="campo-checkbox" for="i3"><input type="checkbox" name="int" id="i3"> Teclados</label>
+        </fieldset>
+
+        <p><button type="submit" class="botao">Enviar</button></p>
+
+      </form>
+
+    </main>
+
+    <aside class="lateral">
+      <h2 class="aside-titulo">Conteúdo relacionado</h2>
+      <ul>
+        <li><a href="afinacao.html">Aprenda a afinar sua guitarra</a></li>
+        <li><a href="manutencao.html">Saiba mais sobre manutenção de instrumentos</a></li>
+        <li><a href="blog.html" target="_blank" rel="noopener noreferrer">Leia nosso blog (abre em nova aba)</a></li>
+      </ul>
+    </aside>
+
+  </div>
+
+  <footer id="rodape">
+    Harmonia Instrumentos Musicais &bull; CNPJ 00.000.000/0001-00 &bull;
+    <a href="termos.html">Termos de uso</a> &bull;
+    <a href="privacidade.html">Privacidade</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
