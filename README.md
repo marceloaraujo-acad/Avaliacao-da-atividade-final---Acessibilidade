@@ -168,4 +168,4 @@ git commit -m "Skip link: foco visivel, destino focavel no main"
 git push -u origin skip-link
 ```
 
-O GitHub Pages deve apontar para a branch **`responsividade`** (Settings → Pages → Deploy from a branch).
+GitHub Pages: https://marceloaraujo-acad.github.io/Avaliacao-da-atividade-final---Acessibilidade/index.html
